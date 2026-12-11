@@ -1,2 +1,24 @@
+# Local helper scripts
 generate_task1_docx.py
-/FER2013
+
+# Dataset & large model checkpoints
+FER2013/
+*.pth
+*.pt
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Temporary / OS / Office lock files
+~$*.docx
+.DS_Store
+Thumbs.db
