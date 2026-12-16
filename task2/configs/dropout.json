@@ -1,0 +1,1 @@
+{"name":"dropout","seed":42,"epochs":15,"batch_size":128,"optimizer":"adam","learning_rate":0.001,"weight_decay":0.0,"dropout":0.3,"batch_norm":false,"augmentation":false,"class_weighted":false}

@@ -22,3 +22,9 @@ env/
 ~$*.docx
 .DS_Store
 Thumbs.db
+
+# Generated Task 2 experiment outputs
+task2_outputs/
+
+# Python cache
+.pytest_cache/
