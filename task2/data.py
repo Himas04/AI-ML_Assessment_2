@@ -14,6 +14,26 @@ from torchvision import datasets, transforms
 
 CLASS_NAMES = ("angry", "disgust", "fear", "happy", "neutral", "sad", "surprise")
 EXPECTED_COUNTS = {"train": 28_709, "test": 7_178}
+EXPECTED_CLASS_DISTRIBUTIONS = {
+    "train": {
+        "angry": 3_995,
+        "disgust": 436,
+        "fear": 4_097,
+        "happy": 7_215,
+        "neutral": 4_965,
+        "sad": 4_830,
+        "surprise": 3_171,
+    },
+    "test": {
+        "angry": 958,
+        "disgust": 111,
+        "fear": 1_024,
+        "happy": 1_774,
+        "neutral": 1_233,
+        "sad": 1_247,
+        "surprise": 831,
+    },
+}
 SPLIT_SEED = 42
 SPLIT_FILENAME = "fer2013_seed42.npz"
 
@@ -38,6 +58,12 @@ def _check_dataset(dataset: datasets.ImageFolder, name: str) -> None:
     counts = Counter(label for _, label in dataset.samples)
     if sum(counts.values()) != expected_total or set(counts) != set(range(len(CLASS_NAMES))):
         raise ValueError(f"{name} class distribution is invalid: {dict(counts)}")
+    distribution = {class_name: counts[index] for index, class_name in enumerate(CLASS_NAMES)}
+    if distribution != EXPECTED_CLASS_DISTRIBUTIONS[name]:
+        raise ValueError(
+            f"{name} class distribution is {distribution}; "
+            f"expected {EXPECTED_CLASS_DISTRIBUTIONS[name]}"
+        )
 
 
 def _load_or_create_split(
