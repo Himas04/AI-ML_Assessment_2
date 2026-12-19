@@ -1,0 +1,7 @@
+name,seed,best_epoch,val_accuracy,val_macro_precision,val_macro_recall,val_macro_f1,val_loss,checkpoint_path
+augmentation,42,14,0.5950777803575574,0.5944008964715509,0.5374538742789774,0.553413727509556,1.134291604718283,C:\Users\Asus\Desktop\AI&ML\Assessment-2\task2_outputs\runs\augmentation\best.pt
+combined,42,24,0.6477826793591828,0.6371310453022693,0.5518207679089521,0.5517652518904678,1.1858893377143767,C:\Users\Asus\Desktop\AI&ML\Assessment-2\task2_outputs\runs\combined\best.pt
+batch_norm,42,12,0.5792895286742512,0.5834941826339063,0.5391315090050834,0.5515771704707821,1.3943055376310152,C:\Users\Asus\Desktop\AI&ML\Assessment-2\task2_outputs\runs\batch_norm\best.pt
+dropout,42,15,0.574181564894358,0.5697799332035463,0.5385622671278952,0.5505051937243858,1.864377198873608,C:\Users\Asus\Desktop\AI&ML\Assessment-2\task2_outputs\runs\dropout\best.pt
+baseline,42,8,0.5651265381936382,0.561570292891379,0.5310276941383397,0.5404843785551213,1.321332919395576,C:\Users\Asus\Desktop\AI&ML\Assessment-2\task2_outputs\runs\baseline\best.pt
+class_weighted,42,10,0.5419085210123056,0.5369235603900309,0.5176944139722713,0.5241867202935266,2.095177598029465,C:\Users\Asus\Desktop\AI&ML\Assessment-2\task2_outputs\runs\class_weighted\best.pt

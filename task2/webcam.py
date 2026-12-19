@@ -35,7 +35,12 @@ def load_model(checkpoint_arg: Path, device: torch.device):
     config = state.get("config")
     if not isinstance(config, dict):
         raise ValueError("Checkpoint is missing model configuration")
-    model = FER2013CNN(bool(config.get("batch_norm", False)), float(config.get("dropout", 0.0))).to(device)
+    model = FER2013CNN(
+        bool(config.get("batch_norm", False)),
+        float(config.get("dropout", 0.0)),
+        double_conv=bool(config.get("double_conv", False)),
+        global_avg_pool=bool(config.get("global_avg_pool", False)),
+    ).to(device)
     model.load_state_dict(state["model_state"], strict=True)
     model.eval()
     return model

@@ -1,0 +1,8 @@
+{
+  "selected_experiment": "augmentation",
+  "selection_metric": "validation macro F1; validation loss tie-break",
+  "val_macro_f1": 0.553413727509556,
+  "val_loss": 1.134291604718283,
+  "checkpoint_path": "C:\\Users\\Asus\\Desktop\\AI&ML\\Assessment-2\\task2_outputs\\runs\\augmentation\\best.pt",
+  "test_evaluated": false
+}

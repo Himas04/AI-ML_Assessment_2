@@ -1,0 +1,13 @@
+{
+  "name": "baseline",
+  "seed": 42,
+  "device": "cpu",
+  "best_epoch": 8,
+  "val_macro_f1": 0.5404843785551213,
+  "val_loss": 1.321332919395576,
+  "val_accuracy": 0.5651265381936382,
+  "val_macro_precision": 0.561570292891379,
+  "val_macro_recall": 0.5310276941383397,
+  "elapsed_seconds": 1152.0779027938843,
+  "checkpoint": "best.pt"
+}

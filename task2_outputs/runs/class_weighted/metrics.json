@@ -1,0 +1,13 @@
+{
+  "name": "class_weighted",
+  "seed": 42,
+  "device": "cpu",
+  "best_epoch": 10,
+  "val_macro_f1": 0.5241867202935266,
+  "val_loss": 2.095177598029465,
+  "val_accuracy": 0.5419085210123056,
+  "val_macro_precision": 0.5369235603900309,
+  "val_macro_recall": 0.5176944139722713,
+  "elapsed_seconds": 1094.7558569908142,
+  "checkpoint": "best.pt"
+}

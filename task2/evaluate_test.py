@@ -24,7 +24,7 @@ def main():
  _,_,test,_=load_fer2013(augmentation=False); device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
  state=torch.load(ckpt,map_location=device,weights_only=False); cfg=state["config"]
  if state.get("class_names")!=list(CLASS_NAMES): raise ValueError("Checkpoint class order mismatch")
- model=FER2013CNN(cfg.get("batch_norm",False),cfg.get("dropout",0.0)).to(device); model.load_state_dict(state["model_state"]); model.eval()
+ model=FER2013CNN(cfg.get("batch_norm",False),cfg.get("dropout",0.0),double_conv=bool(cfg.get("double_conv",False)),global_avg_pool=bool(cfg.get("global_avg_pool",False))).to(device); model.load_state_dict(state["model_state"]); model.eval()
  ys=[]; ps=[]
  with torch.inference_mode():
   for x,y in DataLoader(test,batch_size=128,shuffle=False): ps.extend(model(x.to(device)).argmax(1).cpu().tolist()); ys.extend(y.tolist())

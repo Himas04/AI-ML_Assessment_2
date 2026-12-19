@@ -1,0 +1,13 @@
+{
+  "name": "augmentation",
+  "seed": 42,
+  "device": "cpu",
+  "best_epoch": 14,
+  "val_macro_f1": 0.553413727509556,
+  "val_loss": 1.134291604718283,
+  "val_accuracy": 0.5950777803575574,
+  "val_macro_precision": 0.5944008964715509,
+  "val_macro_recall": 0.5374538742789774,
+  "elapsed_seconds": 1293.6952307224274,
+  "checkpoint": "best.pt"
+}

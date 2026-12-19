@@ -1,0 +1,13 @@
+{
+  "name": "combined",
+  "seed": 42,
+  "device": "cpu",
+  "best_epoch": 24,
+  "val_macro_f1": 0.5517652518904678,
+  "val_loss": 1.1858893377143767,
+  "val_accuracy": 0.6477826793591828,
+  "val_macro_precision": 0.6371310453022693,
+  "val_macro_recall": 0.5518207679089521,
+  "elapsed_seconds": 4531.202542066574,
+  "checkpoint": "best.pt"
+}

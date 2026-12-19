@@ -1,0 +1,7 @@
+{
+  "accuracy": 0.5883254388409027,
+  "macro_precision": 0.5830824689579851,
+  "macro_recall": 0.5552358033063961,
+  "macro_f1": 0.5647225527429262,
+  "selection": "C:\\Users\\Asus\\Desktop\\AI&ML\\Assessment-2\\task2_outputs\\comparison\\selected_model.json"
+}

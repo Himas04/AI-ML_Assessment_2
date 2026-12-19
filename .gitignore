@@ -1,16 +1,21 @@
 # Local helper scripts
 generate_task1_docx.py
+generate_final_report_docx.py
 
-# Dataset & large model checkpoints
+# Dataset & generated outputs / checkpoints
 FER2013/
 *.pth
 *.pt
+
+# Local generated reports
+Task1_Report.docx
 
 # Python cache & virtual environments
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
+.pytest_cache/
 .venv/
 venv/
 env/
@@ -22,9 +27,3 @@ env/
 ~$*.docx
 .DS_Store
 Thumbs.db
-
-# Generated Task 2 experiment outputs
-task2_outputs/
-
-# Python cache
-.pytest_cache/

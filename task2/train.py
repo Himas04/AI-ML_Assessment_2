@@ -76,15 +76,21 @@ def run_training(config: dict[str, Any], output_dir: str | Path) -> dict[str, An
                             shuffle=False, num_workers=workers,
                             pin_memory=torch.cuda.is_available())
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = FER2013CNN(bool(config.get("batch_norm", False)),
-                       float(config.get("dropout", 0.0))).to(device)
+    model = FER2013CNN(
+        bool(config.get("batch_norm", False)),
+        float(config.get("dropout", 0.0)),
+        double_conv=bool(config.get("double_conv", False)),
+        global_avg_pool=bool(config.get("global_avg_pool", False)),
+    ).to(device)
     weights = None
     if config.get("class_weighted", False):
         from collections import Counter
         counts = Counter(train_set.dataset.samples[i][1] for i in train_set.indices)
         weights = torch.tensor([len(train_set) / (len(CLASS_NAMES) * counts[i])
                                 for i in range(len(CLASS_NAMES))], dtype=torch.float32, device=device)
-    criterion = nn.CrossEntropyLoss(weight=weights)
+    criterion = nn.CrossEntropyLoss(
+        weight=weights, label_smoothing=float(config.get("label_smoothing", 0.0))
+    )
     optimizer_name = str(config.get("optimizer", "adam")).lower()
     optimizer_cls = {"adam": torch.optim.Adam, "adamw": torch.optim.AdamW,
                      "sgd": torch.optim.SGD}.get(optimizer_name)
@@ -92,12 +98,20 @@ def run_training(config: dict[str, Any], output_dir: str | Path) -> dict[str, An
         raise ValueError(f"Unsupported optimizer: {optimizer_name}")
     optimizer = optimizer_cls(model.parameters(), lr=float(config.get("learning_rate", 1e-3)),
                               weight_decay=float(config.get("weight_decay", 0.0)))
+    epochs = int(config.get("epochs", 15))
+    scheduler = (
+        torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
+        if config.get("scheduler") == "cosine"
+        else None
+    )
     history: list[dict[str, float]] = []
     best_f1, best_loss, best_epoch = -1.0, float("inf"), 0
     best_predictions: dict[str, Any] | None = None
     started = time.time()
-    for epoch in range(1, int(config.get("epochs", 15)) + 1):
+    for epoch in range(1, epochs + 1):
         train_metrics = _epoch(model, train_loader, criterion, device, optimizer)
+        if scheduler is not None:
+            scheduler.step()
         val_metrics = _epoch(model, val_loader, criterion, device)
         record = {"epoch": epoch, "train_loss": train_metrics["loss"],
                   "train_accuracy": train_metrics["accuracy"], "val_loss": val_metrics["loss"],

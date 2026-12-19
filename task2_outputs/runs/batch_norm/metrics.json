@@ -1,0 +1,13 @@
+{
+  "name": "batch_norm",
+  "seed": 42,
+  "device": "cpu",
+  "best_epoch": 12,
+  "val_macro_f1": 0.5515771704707821,
+  "val_loss": 1.3943055376310152,
+  "val_accuracy": 0.5792895286742512,
+  "val_macro_precision": 0.5834941826339063,
+  "val_macro_recall": 0.5391315090050834,
+  "elapsed_seconds": 1275.6873021125793,
+  "checkpoint": "best.pt"
+}

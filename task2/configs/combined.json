@@ -1,0 +1,17 @@
+{
+  "name": "combined",
+  "seed": 42,
+  "epochs": 25,
+  "batch_size": 128,
+  "optimizer": "adamw",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "dropout": 0.3,
+  "batch_norm": true,
+  "augmentation": true,
+  "class_weighted": false,
+  "double_conv": true,
+  "global_avg_pool": true,
+  "label_smoothing": 0.1,
+  "scheduler": "cosine"
+}

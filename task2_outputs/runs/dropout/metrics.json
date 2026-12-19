@@ -1,0 +1,13 @@
+{
+  "name": "dropout",
+  "seed": 42,
+  "device": "cpu",
+  "best_epoch": 15,
+  "val_macro_f1": 0.5505051937243858,
+  "val_loss": 1.864377198873608,
+  "val_accuracy": 0.574181564894358,
+  "val_macro_precision": 0.5697799332035463,
+  "val_macro_recall": 0.5385622671278952,
+  "elapsed_seconds": 1280.73779463768,
+  "checkpoint": "best.pt"
+}

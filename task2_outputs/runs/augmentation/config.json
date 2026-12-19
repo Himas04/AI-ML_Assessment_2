@@ -1,0 +1,13 @@
+{
+  "name": "augmentation",
+  "seed": 42,
+  "epochs": 15,
+  "batch_size": 128,
+  "optimizer": "adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "dropout": 0.0,
+  "batch_norm": false,
+  "augmentation": true,
+  "class_weighted": false
+}
