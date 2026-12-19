@@ -7,8 +7,9 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from PIL import Image
 from sklearn.model_selection import train_test_split
-from torch.utils.data import Subset
+from torch.utils.data import Dataset, Subset
 from torchvision import datasets, transforms
 
 
@@ -100,6 +101,41 @@ def _load_or_create_split(
     return train_indices, validation_indices
 
 
+_TRAIN_IMAGE_CACHE: dict[Path, list[Image.Image]] = {}
+
+
+class CachedImageDataset(Dataset):
+    """In-memory PIL image dataset preserving ImageFolder attributes for fast CPU epochs."""
+
+    def __init__(self, base: datasets.ImageFolder, images: list[Image.Image], transform: Any) -> None:
+        self.samples = base.samples
+        self.classes = base.classes
+        self.class_to_idx = base.class_to_idx
+        self.images = images
+        self.transform = transform
+
+    def __len__(self) -> int:
+        return len(self.images)
+
+    def __getitem__(self, index: int) -> tuple[Any, int]:
+        img = self.images[index]
+        label = self.samples[index][1]
+        if self.transform is not None:
+            img = self.transform(img)
+        return img, label
+
+
+def _get_cached_train_images(train_dir: Path, base_train: datasets.ImageFolder) -> list[Image.Image]:
+    key = train_dir.resolve()
+    if key not in _TRAIN_IMAGE_CACHE:
+        images: list[Image.Image] = []
+        for path, _ in base_train.samples:
+            with Image.open(path) as img:
+                images.append(img.convert("L"))
+        _TRAIN_IMAGE_CACHE[key] = images
+    return _TRAIN_IMAGE_CACHE[key]
+
+
 def load_fer2013(
     data_root: str | Path | None = None,
     split_path: str | Path | None = None,
@@ -118,10 +154,9 @@ def load_fer2013(
 
     labels = np.asarray([label for _, label in base_train.samples], dtype=np.int64)
     train_indices, validation_indices = _load_or_create_split(labels, split_path, seed)
-    augmented_train = datasets.ImageFolder(
-        data_root / "train", transform=_transforms(augment=augmentation)
-    )
-    deterministic_train = datasets.ImageFolder(data_root / "train", transform=_transforms(augment=False))
+    cached_images = _get_cached_train_images(data_root / "train", base_train)
+    augmented_train = CachedImageDataset(base_train, cached_images, transform=_transforms(augment=augmentation))
+    deterministic_train = CachedImageDataset(base_train, cached_images, transform=_transforms(augment=False))
     train_subset = Subset(augmented_train, train_indices.tolist())
     validation_subset = Subset(deterministic_train, validation_indices.tolist())
     return train_subset, validation_subset, test_dataset, dict(base_train.class_to_idx)
